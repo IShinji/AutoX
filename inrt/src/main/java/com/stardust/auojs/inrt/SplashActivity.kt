@@ -103,7 +103,7 @@ class SplashActivity : AppCompatActivity() {
                     ) {
                         Image(
                             modifier = Modifier.size(120.dp),
-                            painter = painterResource(R.drawable.autojs_logo),
+                            painter = painterResource(com.stardust.autojs.R.drawable.autojs_logo),
                             contentDescription = null
                         )
                     }

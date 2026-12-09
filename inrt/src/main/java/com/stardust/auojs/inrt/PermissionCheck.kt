@@ -47,7 +47,7 @@ import com.stardust.auojs.inrt.autojs.AccessibilityServiceTool
 import com.stardust.autojs.project.Constant
 import com.stardust.autojs.util.PermissionUtil
 import com.stardust.autojs.util.StoragePermissionResultContract
-import org.autojs.autoxjs.inrt.R
+import com.stardust.autojs.R
 
 class PermissionCheck : DialogController() {
     override val properties: DialogProperties =
@@ -93,7 +93,7 @@ class PermissionCheck : DialogController() {
                                 }
                             Item(
                                 modifier,
-                                stringResource(R.string.accessibility_service),
+                                stringResource(com.stardust.autojs.R.string.accessibility_service),
                                 enabled
                             ) { activityResult.launch(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
                         }
@@ -105,7 +105,7 @@ class PermissionCheck : DialogController() {
                                 }
                             Item(
                                 modifier,
-                                stringResource(R.string.background_window_permission),
+                                stringResource(com.stardust.autojs.R.string.background_window_permission),
                                 enabled
                             ) { activityResult.launchAppPermissionsSettings(context.packageName) }
                         }
@@ -120,7 +120,7 @@ class PermissionCheck : DialogController() {
                                     }
                                 Item(
                                     modifier,
-                                    stringResource(R.string.text_file_manager_permission),
+                                    stringResource(com.stardust.autojs.R.string.text_file_manager_permission),
                                     enabled
                                 ) { activityResult.launch(Unit) }
                             }
@@ -133,7 +133,7 @@ class PermissionCheck : DialogController() {
                                 }
                             Item(
                                 modifier,
-                                stringResource(R.string.draw_overlay_permission),
+                                stringResource(com.stardust.autojs.R.string.draw_overlay_permission),
                                 enabled
                             ) {
                                 activityResult.launchCanDrawOverlaysSettings(context.packageName)
@@ -150,7 +150,7 @@ class PermissionCheck : DialogController() {
                                 }
                             Item(
                                 modifier,
-                                stringResource(R.string.text_publish_notification_permission),
+                                stringResource(com.stardust.autojs.R.string.text_publish_notification_permission),
                                 enabled
                             ) {
                                 activityResultLauncher.launch(intent)

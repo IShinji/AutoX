@@ -1,6 +1,7 @@
 plugins {
     id("com.android.library")
     id("kotlin-android")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 java {
     toolchain {
@@ -33,9 +34,6 @@ android {
         buildConfig = true
         aidl = true
     }
-    composeOptions {
-        kotlinCompilerExtensionVersion = compose_version
-    }
 
     lint.abortOnError = false
     sourceSets {
@@ -65,7 +63,7 @@ dependencies {
     api(libs.ktsh)
     api(libs.bundles.shizuku)
     api("net.lingala.zip4j:zip4j:1.3.2")
-    api("com.afollestad.material-dialogs:core:0.9.2.3")
+    // api("com.afollestad.material-dialogs:core:0.9.2.3")
     implementation(libs.material)
     api("com.github.hyb1996:EnhancedFloaty:0.31")
     api("com.makeramen:roundedimageview:2.3.0")

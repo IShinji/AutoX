@@ -8,7 +8,7 @@ import java.io.File
 lateinit var versions: Versions
     private set
 
-const val kotlin_version = "1.9.25"
+const val kotlin_version = "2.1.0"
 const val compose_version = "1.5.15"
 
 fun initVersions(file: File) {

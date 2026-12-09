@@ -40,7 +40,7 @@ object PermissionsSettingsUtil {
     }
 
     fun getAppPermissionsSettingIntent(packageName:String): Intent {
-        return when (Build.MANUFACTURER.toLowerCase()) {
+        return when (Build.MANUFACTURER.lowercase()) {
             MANUFACTURER_HUAWEI -> huawei(packageName)
             MANUFACTURER_MEIZU -> meizu(packageName)
             MANUFACTURER_XIAOMI -> xiaomi(packageName)

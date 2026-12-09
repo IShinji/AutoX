@@ -30,7 +30,7 @@ import com.stardust.app.GlobalAppContext
 import com.stardust.auojs.inrt.autojs.AutoJs
 import com.stardust.auojs.inrt.launch.GlobalProjectLauncher
 import com.stardust.autojs.core.console.ConsoleView
-import org.autojs.autoxjs.inrt.R
+import com.stardust.R
 
 
 class LogActivity : AppCompatActivity() {
@@ -42,7 +42,7 @@ class LogActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         consoleView = ConsoleView(this)
         consoleView.setConsole(consoleImpl)
-        consoleView.findViewById<View>(R.id.input_container).visibility = View.GONE
+        consoleView.findViewById<View>(com.stardust.autojs.R.id.input_container).visibility = View.GONE
         setContent {
             AppTheme {
                 Scaffold(
@@ -88,7 +88,7 @@ class LogActivity : AppCompatActivity() {
             }) {
                 Icon(
                     painter = painterResource(R.drawable.ic_rerun),
-                    contentDescription = stringResource(R.string.text_rerun)
+                    contentDescription = stringResource(org.autojs.autoxjs.inrt.R.string.text_rerun)
                 )
             }
             IconButton(onClick = {
@@ -96,13 +96,13 @@ class LogActivity : AppCompatActivity() {
             }) {
                 Icon(
                     painter = painterResource(R.drawable.ic_stop),
-                    contentDescription = stringResource(R.string.text_stop_run)
+                    contentDescription = stringResource(org.autojs.autoxjs.inrt.R.string.text_stop_run)
                 )
             }
             IconButton(onClick = { consoleImpl.clear() }) {
                 Icon(
                     painter = painterResource(R.drawable.ic_delete1),
-                    contentDescription = stringResource(R.string.text_clear_logcat)
+                    contentDescription = stringResource(org.autojs.autoxjs.inrt.R.string.text_clear_logcat)
                 )
             }
             IconButton(onClick = {
@@ -110,7 +110,7 @@ class LogActivity : AppCompatActivity() {
             }) {
                 Icon(
                     painter = painterResource(R.drawable.ic_settings),
-                    contentDescription = stringResource(R.string.text_settings)
+                    contentDescription = stringResource(org.autojs.autoxjs.inrt.R.string.text_settings)
                 )
             }
         }

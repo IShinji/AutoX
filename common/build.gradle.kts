@@ -3,6 +3,7 @@
 plugins {
     id("com.android.library")
     id("kotlin-android")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 java {
     toolchain {
@@ -19,9 +20,6 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
-    }
-    composeOptions {
-        kotlinCompilerExtensionVersion = compose_version
     }
     buildTypes {
         named("release") {

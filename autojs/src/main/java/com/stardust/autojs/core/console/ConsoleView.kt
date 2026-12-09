@@ -32,8 +32,8 @@ import java.util.LinkedList
  */
 class ConsoleView : FrameLayout, LogListener {
     val colors = SparseIntArray().apply {
-        put(Log.VERBOSE, context.getColor(R.color.console_verbose))
-        put(Log.DEBUG, context.getColor(R.color.console_debug))
+        put(Log.VERBOSE, context.getColor(com.stardust.R.color.console_verbose))
+        put(Log.DEBUG, context.getColor(com.stardust.R.color.console_debug))
         put(Log.INFO, -0x9b22e9)
         put(Log.WARN, -0xd69d01)
         put(Log.ERROR, -0x2b0000)

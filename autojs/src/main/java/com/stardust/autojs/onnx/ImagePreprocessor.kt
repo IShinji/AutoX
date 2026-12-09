@@ -162,8 +162,8 @@ object ImagePreprocessor {
      * 检测模型类型并返回相应配置
      */
     private fun detectModelConfig(metadata: Map<String, String>, inputSize: Int): PreprocessConfig {
-        val description = metadata["description"]?.toLowerCase() ?: ""
-        val task = metadata["task"]?.toLowerCase() ?: ""
+        val description = metadata["description"]?.lowercase() ?: ""
+        val task = metadata["task"]?.lowercase() ?: ""
         
         // YOLOv8 分类模型
         if ((description.contains("yolov8") && task == "classify") || 

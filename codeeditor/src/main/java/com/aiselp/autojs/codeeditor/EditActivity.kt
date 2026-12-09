@@ -59,6 +59,7 @@ import com.aiselp.autox.ui.material3.theme.AppTheme
 import com.stardust.autojs.core.console.ConsoleImpl
 import com.stardust.autojs.core.console.ConsoleView
 import com.stardust.autojs.core.console.LogEntry
+import com.stardust.R
 import com.stardust.autojs.servicecomponents.BinderConsoleListener
 import com.stardust.autojs.servicecomponents.BinderScriptListener
 import com.stardust.autojs.servicecomponents.EngineController
@@ -76,7 +77,7 @@ class EditActivity : AppCompatActivity() {
     private var logDisposable: Disposable? = null
     private val consoleView by lazy {
         ConsoleView(this).apply {
-            findViewById<View>(R.id.input_container).visibility = View.GONE
+            findViewById<View>(com.stardust.autojs.R.id.input_container).visibility = View.GONE
             setConsole(consoleImpl)
             logDisposable = EngineController.registerGlobalConsoleListener(object :
                 BinderConsoleListener {

@@ -5,9 +5,8 @@ import java.util.Base64
 plugins {
     id("com.android.application")
     id("kotlin-android")
-    id("com.jakewharton.butterknife")
-    id("kotlin-kapt")//Deprecated!!
     id("com.google.devtools.ksp")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 java {
@@ -37,9 +36,6 @@ android {
         compose = true
         viewBinding = true
         buildConfig = true
-    }
-    composeOptions {
-        kotlinCompilerExtensionVersion = compose_version
     }
     lint {
         abortOnError = false
@@ -178,11 +174,8 @@ dependencies {
 
     androidTestImplementation(libs.espresso.core)
     testImplementation(libs.junit)
-    // Kotlin携程
+    // Kotlin协程
     implementation(libs.kotlinx.coroutines.android)
-    // ButterKnife Deprecated!!
-    implementation("com.jakewharton:butterknife:10.2.1")
-    kapt("com.jakewharton:butterknife-compiler:10.2.3")
     // Android supports
     implementation(libs.preference.ktx)
     implementation(libs.appcompat) //
@@ -193,7 +186,7 @@ dependencies {
     // Personal libraries  Deprecated!!
     implementation("com.github.hyb1996:MutableTheme:1.0.0")
     // Material Dialogs  Deprecated!!
-    implementation("com.afollestad.material-dialogs:core:0.9.2.3")
+    // implementation("com.afollestad.material-dialogs:core:0.9.2.3")
     // Common Markdown
     implementation("com.github.atlassian:commonmark-java:commonmark-parent-0.9.0")
     // Android issue reporter (a github issue reporter)
@@ -222,7 +215,7 @@ dependencies {
     // Tasker Plugin
     implementation("com.twofortyfouram:android-plugin-client-sdk-for-locale:4.0.3")
     // MaterialDialogCommon
-    implementation("com.afollestad.material-dialogs:commons:0.9.2.3")
+    // implementation("com.afollestad.material-dialogs:commons:0.9.2.3")
     // WorkManager
     implementation(libs.androidx.work)
     // Optional, if you use support library fragments:

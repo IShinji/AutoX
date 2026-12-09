@@ -372,46 +372,33 @@ public class EditorView extends FrameLayout implements CodeCompletionBar.OnHintC
 
     @Override
     public void onToolbarMenuItemClick(View view) {
-        switch (view.getId()) {
-            case R.id.run:
-                runAndSaveFileIfNeeded();
-                break;
-            case R.id.save:
-                saveFile();
-                break;
-            case R.id.undo:
-                undo();
-                break;
-            case R.id.redo:
-                redo();
-                break;
-            case R.id.replace:
-                replace();
-                break;
-            case R.id.find_next:
-                findNext();
-                break;
-            case R.id.find_prev:
-                findPrev();
-                break;
-            case R.id.cancel_search:
-                cancelSearch();
-                break;
-            case R.id.action_log:
-                LogActivityKt.start(getContext());
-                break;
-            case R.id.debug:
-                showOptionMenu(view, R.menu.menu_editor_debug);
-                break;
-            case R.id.jump:
-                showOptionMenu(view, R.menu.menu_editor_jump);
-                break;
-            case R.id.edit:
-                showOptionMenu(view, R.menu.menu_editor_edit);
-                break;
-            case R.id.others:
-                showOptionMenu(view, R.menu.menu_editor);
-                break;
+        int id = view.getId();
+        if (id == R.id.run) {
+            runAndSaveFileIfNeeded();
+        } else if (id == R.id.save) {
+            saveFile();
+        } else if (id == R.id.undo) {
+            undo();
+        } else if (id == R.id.redo) {
+            redo();
+        } else if (id == R.id.replace) {
+            replace();
+        } else if (id == R.id.find_next) {
+            findNext();
+        } else if (id == R.id.find_prev) {
+            findPrev();
+        } else if (id == R.id.cancel_search) {
+            cancelSearch();
+        } else if (id == R.id.action_log) {
+            LogActivityKt.start(getContext());
+        } else if (id == R.id.debug) {
+            showOptionMenu(view, R.menu.menu_editor_debug);
+        } else if (id == R.id.jump) {
+            showOptionMenu(view, R.menu.menu_editor_jump);
+        } else if (id == R.id.edit) {
+            showOptionMenu(view, R.menu.menu_editor_edit);
+        } else if (id == R.id.others) {
+            showOptionMenu(view, R.menu.menu_editor);
         }
     }
 

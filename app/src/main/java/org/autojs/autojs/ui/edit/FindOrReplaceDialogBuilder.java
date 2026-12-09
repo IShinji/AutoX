@@ -14,10 +14,7 @@ import org.autojs.autoxjs.R;
 import org.autojs.autojs.theme.dialog.ThemeColorMaterialDialogBuilder;
 import org.autojs.autojs.ui.edit.editor.CodeEditor;
 
-import butterknife.BindView;
-import butterknife.ButterKnife;
-import butterknife.OnCheckedChanged;
-import butterknife.OnTextChanged;
+
 
 /**
  * Created by Stardust on 2017/9/28.
@@ -27,19 +24,10 @@ public class FindOrReplaceDialogBuilder extends ThemeColorMaterialDialogBuilder 
 
     private static final String KEY_KEYWORDS = "...";
 
-    @BindView(R.id.checkbox_regex)
     CheckBox mRegexCheckBox;
-
-    @BindView(R.id.checkbox_replace)
     CheckBox mReplaceCheckBox;
-
-    @BindView(R.id.checkbox_replace_all)
     CheckBox mReplaceAllCheckBox;
-
-    @BindView(R.id.keywords)
     EditText mKeywordsEditText;
-
-    @BindView(R.id.replacement)
     EditText mReplacementEditText;
 
     private EditorView mEditorView;
@@ -59,7 +47,22 @@ public class FindOrReplaceDialogBuilder extends ThemeColorMaterialDialogBuilder 
 
     private void setupViews() {
         View view = View.inflate(context, R.layout.dialog_find_or_replace, null);
-        ButterKnife.bind(this, view);
+        mRegexCheckBox = view.findViewById(R.id.checkbox_regex);
+        mReplaceCheckBox = view.findViewById(R.id.checkbox_replace);
+        mReplaceAllCheckBox = view.findViewById(R.id.checkbox_replace_all);
+        mKeywordsEditText = view.findViewById(R.id.keywords);
+        mReplacementEditText = view.findViewById(R.id.replacement);
+
+        mReplaceAllCheckBox.setOnCheckedChangeListener((buttonView, isChecked) -> syncWithReplaceCheckBox());
+        
+        mReplacementEditText.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            @Override public void afterTextChanged(android.text.Editable s) {
+                FindOrReplaceDialogBuilder.this.onTextChanged();
+            }
+        });
+
         customView(view, true);
         positiveText(R.string.ok);
         negativeText(R.string.cancel);
@@ -79,14 +82,12 @@ public class FindOrReplaceDialogBuilder extends ThemeColorMaterialDialogBuilder 
                 .getString(KEY_KEYWORDS, ""));
     }
 
-    @OnCheckedChanged(R.id.checkbox_replace_all)
     void syncWithReplaceCheckBox() {
         if (mReplaceAllCheckBox.isChecked() && !mReplaceCheckBox.isChecked()) {
             mReplaceCheckBox.setChecked(true);
         }
     }
 
-    @OnTextChanged(R.id.replacement)
     void onTextChanged() {
         if (mReplacementEditText.getText().length() > 0) {
             mReplaceCheckBox.setChecked(true);
